@@ -1,0 +1,7 @@
+@import url('css/dasar.css');       /* warna, tombol, navigasi, notifikasi */
+@import url('css/katalog.css');     /* daftar produk dan kartu */
+@import url('css/detail.css');      /* halaman detail + panel beli */
+@import url('css/form.css');        /* form tambah/edit + dialog */
+@import url('css/auth.css');        /* login dan registrasi */
+@import url('css/keranjang.css');   /* keranjang belanja */
+@import url('css/pesanan.css');     /* pesanan saya + kelola pesanan */

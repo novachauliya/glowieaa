@@ -1,0 +1,59 @@
+/* ---------- halaman login & registrasi: satu kotak form di tengah ---------- */
+body.auth {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 32px 16px;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 10% 12%, var(--petal) 0, transparent 40%),
+        radial-gradient(circle at 90% 88%, var(--lilac) 0, transparent 42%),
+        var(--kertas);
+}
+/* hiasan lengkung di dua pojok, mengikuti bentuk bingkai produk di katalog */
+body.auth::before, body.auth::after {
+    content: '';
+    position: fixed;
+    z-index: 0;
+    border-radius: 999px 999px 0 0;
+    pointer-events: none;
+}
+body.auth::before { left: -70px; bottom: -90px; width: 300px; height: 380px; background: var(--petal); opacity: .75; }
+body.auth::after  { right: -60px; top: -110px; width: 260px; height: 340px; background: var(--lilac); opacity: .8; transform: rotate(180deg); }
+
+.auth-form { position: relative; z-index: 1; width: 100%; display: grid; place-items: center; }
+.auth-kotak {
+    width: 100%;
+    max-width: 420px;
+    padding: 38px 36px 34px;
+    background: var(--putih);
+    border: 1.5px solid var(--garis);
+    border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(168, 32, 78, .12);
+    animation: kotak-masuk .5s ease-out;
+}
+@keyframes kotak-masuk {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.auth-merek { display: block; margin-bottom: 18px; font-size: 2rem; text-align: center; }
+.auth-kotak h1 { font-size: 2.1rem; text-align: center; }
+.auth-kotak .lead { margin: 6px 0 26px; text-align: center; }
+.form-auth { display: grid; gap: 18px; }
+.sandi-baris { position: relative; }
+.sandi-baris .kontrol { padding-right: 6.2rem; }
+.sandi-baris .tautan-tombol {
+    position: absolute;
+    top: 50%; right: 14px;
+    font-size: .9rem;
+    transform: translateY(-50%);
+}
+.centang { display: flex; align-items: center; gap: 10px; font-size: .95rem; cursor: pointer; }
+.centang input { width: 18px; height: 18px; accent-color: var(--beri); }
+.auth-alih { margin-top: 24px; font-size: .95rem; text-align: center; color: var(--tinta-2); }
+.auth-alih a { font-weight: 700; }
+
+@media (max-width: 480px) {
+    .auth-kotak { padding: 30px 22px 26px; border-radius: 24px; }
+}
